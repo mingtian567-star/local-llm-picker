@@ -62,7 +62,7 @@ const MODELS=[
 ["Phi-4",14.7,40,.16,"通用",0,"推理与数学较强"]];
 const QUANTS=[["Q8_0",1.06,1],["Q6_K",.82,.96],["Q5_K_M",.70,.93],["Q4_K_M",.60,.88],["Q3_K_M",.49,.78]];
 const $=id=>document.getElementById(id),fmt=n=>n.toFixed(1);
-GPUS.forEach((g,i)=>{const o=document.createElement("option");o.value=i;o.textContent=g[0];if(g[0].startsWith("RTX 4060 "))o.selected=true;$("preset").appendChild(o)});
+GPUS.forEach((g,i)=>{const o=document.createElement("option");o.value=i;o.textContent=g[0];if(g[0]==="RTX 4060 8GB")o.selected=true;$("preset").appendChild(o)});
 $("preset").addEventListener("change",()=>{const g=GPUS[+$("preset").value];if(g[1]){$("gpu").value=g[0].replace(/ \d+GB$/,"");$("vram").value=g[1]}run()});
 function cpuTier(){const s=$("cpu").value.toLowerCase(),c=+$("cores").value||0;
 if(/i9|ryzen 9|ultra 9|threadripper/.test(s)||c>=12)return"强";
